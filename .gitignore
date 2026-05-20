@@ -1,0 +1,10 @@
+.env
+.codex
+frontend/node_modules/
+frontend/dist/
+backend/bin/
+data/
+dist/
+node_modules/
+.DS_Store
+*.log
