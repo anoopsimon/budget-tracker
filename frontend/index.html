@@ -2,25 +2,142 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#1a1f3a" />
+    <meta name="description" content="Personal finance manager for income, expenses, savings, and AI analysis." />
     <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="format-detection" content="telephone=no" />
+
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Vault" />
+
+    <link rel="icon" type="image/png" href="/icons/favicon-32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/icons/icon-180.png" />
+    <link rel="apple-touch-icon" sizes="152x152" href="/icons/icon-152.png" />
+    <link rel="apple-touch-icon" sizes="167x167" href="/icons/icon-167.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png" />
+
+    <link
+      rel="apple-touch-startup-image"
+      media="screen and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)"
+      href="/icons/splash-1290x2796.png"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      media="screen and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)"
+      href="/icons/splash-1170x2532.png"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      media="screen and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)"
+      href="/icons/splash-750x1334.png"
+    />
+
     <title>Vault — Personal Finance</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Mono&family=Roboto:wght@400;500&display=swap" rel="stylesheet" />
+
     <style>
       *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
       html, body, #root { height: 100%; }
+
       body {
-        font-family: 'Roboto', 'Google Sans', sans-serif;
-        background: #f8f9fa;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: #0d1b3e;
         color: #202124;
         -webkit-font-smoothing: antialiased;
         overscroll-behavior: none;
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
       }
+
+      #splash {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        background: linear-gradient(160deg, #0d1b3e 0%, #1a1f4a 50%, #0f2460 100%);
+        transition: opacity 0.4s ease, transform 0.4s ease;
+        padding:
+          env(safe-area-inset-top)
+          env(safe-area-inset-right)
+          env(safe-area-inset-bottom)
+          env(safe-area-inset-left);
+        box-sizing: border-box;
+      }
+
+      #splash.hidden {
+        opacity: 0;
+        transform: scale(1.04);
+        pointer-events: none;
+      }
+
+      #splash-icon {
+        width: 96px;
+        height: 96px;
+        border-radius: 24px;
+        background: linear-gradient(135deg, #1a73e8, #0d47a1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 48px;
+        margin-bottom: 24px;
+        box-shadow: 0 8px 32px rgba(26, 115, 232, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.08);
+        animation: pulse 2s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%, 100% { box-shadow: 0 8px 32px rgba(26, 115, 232, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.08); }
+        50% { box-shadow: 0 8px 48px rgba(26, 115, 232, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.12); }
+      }
+
+      #splash-title {
+        font-size: 32px;
+        font-weight: 800;
+        color: #ffffff;
+        letter-spacing: -0.02em;
+        margin-bottom: 6px;
+      }
+
+      #splash-sub {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.45);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        margin-bottom: 48px;
+      }
+
+      #splash-bar {
+        width: 120px;
+        height: 3px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 3px;
+        overflow: hidden;
+      }
+
+      #splash-bar-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, #1a73e8, #14b8a6);
+        border-radius: 3px;
+        animation: load 1.2s ease forwards;
+      }
+
+      @keyframes load {
+        0% { width: 0%; }
+        60% { width: 75%; }
+        100% { width: 100%; }
+      }
+
+      #root { background: #f8f9fa; }
+
       ::-webkit-scrollbar { width: 4px; height: 4px; }
       ::-webkit-scrollbar-track { background: transparent; }
       ::-webkit-scrollbar-thumb { background: #dadce0; border-radius: 4px; }
@@ -29,7 +146,33 @@
     </style>
   </head>
   <body>
+    <div id="splash">
+      <div id="splash-icon">🔐</div>
+      <div id="splash-title">Vault</div>
+      <div id="splash-sub">Personal Finance</div>
+      <div id="splash-bar"><div id="splash-bar-fill"></div></div>
+    </div>
+
     <div id="root"></div>
+
     <script type="module" src="/src/main.jsx"></script>
+
+    <script>
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(() => {});
+        });
+      }
+
+      window.__vaultReady = function () {
+        const splash = document.getElementById('splash');
+        if (splash) {
+          setTimeout(() => {
+            splash.classList.add('hidden');
+            setTimeout(() => splash.remove(), 450);
+          }, 600);
+        }
+      };
+    </script>
   </body>
 </html>

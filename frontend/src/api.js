@@ -32,9 +32,10 @@ export const api = {
   saveSettings:      (s)       => req('POST',   '/settings', s),
 
   // AI proxy — sends messages array, model spec to backend which injects key
-  chat: (messages, systemPrompt) => req('POST', '/ai', {
+  chat: (messages, systemPrompt, options = {}) => req('POST', '/ai', {
     model: 'gpt-4o-mini',
     max_tokens: 1200,
+    ...options,
     messages: [
       { role: 'system', content: systemPrompt },
       ...messages,

@@ -141,6 +141,35 @@ export default function SettingsPanel({ categories, setCategories, hasApiKey, se
           ⬇ Export data as JSON
         </button>
       </div>
+
+      {/* Notifications */}
+      <div style={{ marginTop: 28, paddingTop: 20, borderTop: `1px solid ${C.border}` }}>
+        <div style={{ fontSize: 13, fontWeight: 700, color: C.text, marginBottom: 12 }}>🔔 Notifications</div>
+        <div style={{ fontSize: 12, color: C.muted, marginBottom: 12, lineHeight: 1.5 }}>
+          Must be opened from home screen icon (not Safari) on iOS 16.4+
+        </div>
+        <button
+          onClick={async () => {
+            const perm = await Notification.requestPermission();
+            if (perm === 'granted') {
+              new Notification('Vault 🔐', {
+                body: '✅ Notifications are working!',
+                icon: '/icons/icon-192.png',
+              });
+            } else {
+              alert(`Permission: ${perm}\n\nGo to iPhone Settings → Vault → Notifications → Allow`);
+            }
+          }}
+          style={{
+            width: '100%', background: C.blueL,
+            border: `1.5px solid ${C.blue}30`,
+            borderRadius: 12, color: C.blue,
+            padding: '12px', cursor: 'pointer',
+            fontWeight: 700, fontSize: 14,
+          }}>
+          🔔 Test Notification
+        </button>
+      </div>
     </Sheet>
   );
 }

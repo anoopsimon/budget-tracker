@@ -138,6 +138,10 @@ tailscale ip -4
 
 Add to your phone's home screen as a PWA: Safari/Chrome → Share → Add to Home Screen.
 
+Note: full PWA install, service worker caching, and offline behavior require a secure origin
+(`https://` or `localhost`). Plain `http://<tailscale-ip>:3002` still serves the app, but it
+will not enable the full native PWA experience in mobile browsers.
+
 ---
 
 ## 🏗️ Architecture
